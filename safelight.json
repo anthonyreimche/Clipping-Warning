@@ -1,0 +1,13 @@
+{
+  "id": "clipping-warning",
+  "name": "Clipping Warning",
+  "version": "1.0.0",
+  "description": "Shadows and Highlights toggles in the Develop status bar that mark clipped areas on the canvas: pure black and blown-out highlights, each on its own. A view aid only: it never reaches your edits or exports.",
+  "author": "Anthony Reimche",
+  "main": "dist/index.js",
+  "license": "GPL-3.0-or-later",
+  "categories": ["Develop", "Workflow", "Tone"],
+  "keywords": ["clipping", "clipping warning", "overexposure", "underexposure", "highlights", "shadows", "blown highlights", "crushed blacks"],
+  "repository": "anthonyreimche/Clipping-Warning",
+  "minAppVersion": "3.2.0"
+}

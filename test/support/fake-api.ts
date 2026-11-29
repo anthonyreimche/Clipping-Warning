@@ -1,0 +1,90 @@
+// A stand-in Safelight API for unit tests, over real React and zustand. It has
+// only what this extension uses: reading any other member throws, naming it,
+// so a test shows what to add here when the extension starts using more.
+//
+// The develop store holds the clipping overlay's mask and setter the way
+// core's does, and counts commits, so a test can tell the extension never
+// edits the photo. Key bindings come from a Map a test can change.
+
+import * as React from "react";
+import { create, type StoreApi, type UseBoundStore } from "zustand";
+import type { ClippingMask, SafelightAPI, SlotContribution, UITokens } from "../../src/safelight";
+import { EXTENSION_ID } from "../../src/ids";
+
+interface DevelopSlice {
+  showClipping: ClippingMask;
+  setShowClipping(mode: ClippingMask): void;
+  toggleClipping(): void;
+  commitEdit(label: string): Promise<void>;
+}
+
+type Store<T> = UseBoundStore<StoreApi<T>>;
+
+/** The members of SafelightAPI this fake implements, typed against the real thing. */
+type FakeMembers = Pick<SafelightAPI, "version" | "extensionId" | "react" | "registerSlot"> & {
+  keybindings: Pick<SafelightAPI["keybindings"], "getBinding">;
+  ui: Pick<SafelightAPI["ui"], "tokens">;
+  stores: { useDevelopStore: Store<DevelopSlice> };
+};
+
+export interface Rig {
+  api: SafelightAPI;
+  slots: SlotContribution[];
+  develop: Store<DevelopSlice>;
+  /** Current combos by action id; a missing id is unbound. */
+  bindings: Map<string, string>;
+  /** The labels of any undo steps the extension made. */
+  commits: string[];
+}
+
+const TOKENS = {
+  textPrimary: "var(--color-text-primary)",
+  textMuted: "var(--color-text-muted)",
+} as Partial<UITokens> as UITokens;
+
+export function fakeApi(): Rig {
+  const slots: SlotContribution[] = [];
+  const commits: string[] = [];
+  const bindings = new Map<string, string>([["develop.toggleClipping", "J"]]);
+
+  const develop = create<DevelopSlice>()((set, get) => ({
+    showClipping: 0,
+    setShowClipping: (mode) => set({ showClipping: mode }),
+    toggleClipping: () => set({ showClipping: get().showClipping === 0 ? 7 : 0 }),
+    commitEdit: (label) => {
+      commits.push(label);
+      return Promise.resolve();
+    },
+  }));
+
+  const members: FakeMembers = {
+    version: 1,
+    extensionId: EXTENSION_ID,
+    react: React,
+    registerSlot: (c) => void slots.push(c),
+    keybindings: { getBinding: (id) => bindings.get(id) ?? "" },
+    ui: { tokens: TOKENS },
+    stores: { useDevelopStore: develop },
+  };
+
+  return {
+    api: strict(members, "api") as unknown as SafelightAPI,
+    slots,
+    develop,
+    bindings,
+    commits,
+  };
+}
+
+/** Wraps a plain object so reading a member it lacks throws, naming the member. */
+function strict<T extends object>(target: T, path: string): T {
+  return new Proxy(target, {
+    get(obj, key, receiver) {
+      if (typeof key === "symbol" || key === "then" || key === "toJSON") return Reflect.get(obj, key, receiver);
+      if (!(key in obj)) throw new Error(`The fake API has no ${path}.${key}. Add it to test/support/fake-api.ts.`);
+      const value: unknown = Reflect.get(obj, key, receiver);
+      const isPlainObject = typeof value === "object" && value !== null && Object.getPrototypeOf(value) === Object.prototype;
+      return isPlainObject && key !== "react" ? strict(value, `${path}.${key}`) : value;
+    },
+  });
+}
