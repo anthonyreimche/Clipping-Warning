@@ -8,7 +8,7 @@
 
 import * as React from "react";
 import { create, type StoreApi, type UseBoundStore } from "zustand";
-import type { ClippingMask, SafelightAPI, SlotContribution, UITokens } from "../../src/safelight";
+import type { ClippingMask, SafelightAPI, SlotContribution, StatusButtonProps } from "../../src/safelight";
 import { EXTENSION_ID } from "../../src/ids";
 
 interface DevelopSlice {
@@ -23,7 +23,7 @@ type Store<T> = UseBoundStore<StoreApi<T>>;
 /** The members of SafelightAPI this fake implements, typed against the real thing. */
 type FakeMembers = Pick<SafelightAPI, "version" | "extensionId" | "react" | "registerSlot"> & {
   keybindings: Pick<SafelightAPI["keybindings"], "getBinding">;
-  ui: Pick<SafelightAPI["ui"], "tokens">;
+  ui: Pick<SafelightAPI["ui"], "StatusButton">;
   stores: { useDevelopStore: Store<DevelopSlice> };
 };
 
@@ -37,10 +37,17 @@ export interface Rig {
   commits: string[];
 }
 
-const TOKENS = {
-  textPrimary: "var(--color-text-primary)",
-  textMuted: "var(--color-text-muted)",
-} as Partial<UITokens> as UITokens;
+/** Core's status-bar button as far as a test can see it: a toggle button that
+ *  marks itself as the kit's, so a test can tell the extension draws no copy. */
+function StatusButton({ pressed, expanded, ...rest }: StatusButtonProps) {
+  return React.createElement("button", {
+    type: "button",
+    "data-kit": "StatusButton",
+    "aria-pressed": pressed,
+    "aria-expanded": expanded,
+    ...rest,
+  });
+}
 
 export function fakeApi(): Rig {
   const slots: SlotContribution[] = [];
@@ -63,7 +70,7 @@ export function fakeApi(): Rig {
     react: React,
     registerSlot: (c) => void slots.push(c),
     keybindings: { getBinding: (id) => bindings.get(id) ?? "" },
-    ui: { tokens: TOKENS },
+    ui: { StatusButton },
     stores: { useDevelopStore: develop },
   };
 

@@ -25,51 +25,31 @@ var c = [{
 	label: "Toggle highlight clipping warning",
 	tip: "Highlight clipping: mark blown-out highlights"
 }];
-function l(e) {
-	let [t, n] = r.useState(!1), { tokens: a } = i.ui;
-	return /* @__PURE__ */ r.createElement("button", {
-		type: "button",
-		onClick: e.onClick,
-		onMouseEnter: () => n(!0),
-		onMouseLeave: () => n(!1),
-		title: e.title,
-		"aria-label": e.label,
-		"aria-pressed": e.pressed,
-		style: {
-			fontSize: 10,
-			lineHeight: 1,
-			margin: "-6px -4px",
-			padding: "6px 4px",
-			borderRadius: 4,
-			color: e.pressed || t ? a.textPrimary : a.textMuted
-		}
-	}, e.children);
-}
-function u() {
-	let e = i.stores.useDevelopStore, t = e((e) => e.showClipping), a = e((e) => e.setShowClipping), u = i.keybindings.getBinding(n), d = u ? ` (${u} shows both)` : "";
+function l() {
+	let { StatusButton: e } = i.ui, t = i.stores.useDevelopStore, a = t((e) => e.showClipping), l = t((e) => e.setShowClipping), u = i.keybindings.getBinding(n), d = u ? ` (${u} shows both)` : "";
 	return /* @__PURE__ */ r.createElement("span", { style: {
 		display: "inline-flex",
 		alignItems: "center",
 		gap: 12
-	} }, c.map(({ side: n, text: i, label: c, tip: u }) => /* @__PURE__ */ r.createElement(l, {
+	} }, c.map(({ side: n, text: i, label: c, tip: u }) => /* @__PURE__ */ r.createElement(e, {
 		key: n,
-		pressed: s(t, n),
-		label: c,
+		pressed: s(a, n),
+		"aria-label": c,
 		title: u + d,
-		onClick: () => a(o(e.getState().showClipping, n))
+		onClick: () => l(o(t.getState().showClipping, n))
 	}, i)));
 }
 //#endregion
 //#region src/index.tsx
-function d(e) {
+function u(e) {
 	a(e), e.registerSlot({
 		id: t,
 		slot: "develop-toolbar",
-		component: u
+		component: l
 	});
 }
-function f() {}
+function d() {}
 //#endregion
-export { e as EXTENSION_ID, d as activate, f as deactivate };
+export { e as EXTENSION_ID, u as activate, d as deactivate };
 
 //# sourceMappingURL=index.js.map

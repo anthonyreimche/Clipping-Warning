@@ -1,7 +1,7 @@
 {
   "name": "safelight-clipping-warning",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Clipping Warning extension for Safelight: Shadows and Highlights toggles for the clipping overlay in the Develop status bar.",
   "type": "module",
   "scripts": {

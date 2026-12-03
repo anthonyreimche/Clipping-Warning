@@ -13,7 +13,7 @@ A Safelight extension that puts **Shadows** and **Highlights** toggles in the De
 
 The overlay is drawn only on the Develop canvas. It never appears in exports, thumbnails or the stored preview, and it isn't part of the edit: turning it on doesn't mark the photo as edited, and it isn't in the history, presets or copied settings.
 
-Needs Safelight 3.2.0 or later.
+Needs Safelight 3.2.9 or later.
 
 ## Licence
 

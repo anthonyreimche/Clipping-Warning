@@ -77,6 +77,14 @@ describe("the clipping toggles", () => {
     expect(shadows().title).not.toContain("(");
   });
 
+  it("draws each toggle with the kit's status-bar button, carrying no look of its own", () => {
+    render(<ClippingToolbar />);
+    for (const button of [shadows(), highlights()]) {
+      expect(button.getAttribute("data-kit")).toBe("StatusButton");
+      expect(button.getAttribute("style")).toBeNull();
+    }
+  });
+
   it("never edits the photo", () => {
     render(<ClippingToolbar />);
     fireEvent.click(shadows());
