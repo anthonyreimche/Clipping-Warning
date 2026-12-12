@@ -18,26 +18,28 @@ var c = [{
 	side: 1,
 	text: "Shadows",
 	label: "Toggle shadow clipping warning",
-	tip: "Shadow clipping: mark areas crushed to pure black"
+	tip: "Shadow clipping: mark areas crushed to pure black",
+	tipWithShortcut: "Shadow clipping: mark areas crushed to pure black ({combo} shows both)"
 }, {
 	side: 2,
 	text: "Highlights",
 	label: "Toggle highlight clipping warning",
-	tip: "Highlight clipping: mark blown-out highlights"
+	tip: "Highlight clipping: mark blown-out highlights",
+	tipWithShortcut: "Highlight clipping: mark blown-out highlights ({combo} shows both)"
 }];
 function l() {
-	let { StatusButton: e } = i.ui, t = i.stores.useDevelopStore, a = t((e) => e.showClipping), l = t((e) => e.setShowClipping), u = i.keybindings.getBinding(n), d = u ? ` (${u} shows both)` : "";
+	let { StatusButton: e } = i.ui, t = i.stores.useDevelopStore, a = t((e) => e.showClipping), l = t((e) => e.setShowClipping), u = i.keybindings.getBinding(n), d = i.i18n.useT();
 	return /* @__PURE__ */ r.createElement("span", { style: {
 		display: "inline-flex",
 		alignItems: "center",
 		gap: 12
-	} }, c.map(({ side: n, text: i, label: c, tip: u }) => /* @__PURE__ */ r.createElement(e, {
+	} }, c.map(({ side: n, text: i, label: c, tip: f, tipWithShortcut: p }) => /* @__PURE__ */ r.createElement(e, {
 		key: n,
 		pressed: s(a, n),
-		"aria-label": c,
-		title: u + d,
+		"aria-label": d(c),
+		title: u ? d(p, { combo: u }) : d(f),
 		onClick: () => l(o(t.getState().showClipping, n))
-	}, i)));
+	}, d(i))));
 }
 //#endregion
 //#region src/index.tsx

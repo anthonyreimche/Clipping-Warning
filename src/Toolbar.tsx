@@ -7,18 +7,20 @@ import { React, api } from "./rt";
 import { CORE_TOGGLE_ACTION } from "./ids";
 import { HIGHLIGHTS, SHADOWS, flipSide, sideOn, type Side } from "./mask";
 
-const SIDES: { side: Side; text: string; label: string; tip: string }[] = [
+const SIDES: { side: Side; text: string; label: string; tip: string; tipWithShortcut: string }[] = [
   {
     side: SHADOWS,
     text: "Shadows",
     label: "Toggle shadow clipping warning",
     tip: "Shadow clipping: mark areas crushed to pure black",
+    tipWithShortcut: "Shadow clipping: mark areas crushed to pure black ({combo} shows both)",
   },
   {
     side: HIGHLIGHTS,
     text: "Highlights",
     label: "Toggle highlight clipping warning",
     tip: "Highlight clipping: mark blown-out highlights",
+    tipWithShortcut: "Highlight clipping: mark blown-out highlights ({combo} shows both)",
   },
 ];
 
@@ -28,18 +30,18 @@ export function ClippingToolbar() {
   const mask = useDevelopStore((s) => s.showClipping);
   const setShowClipping = useDevelopStore((s) => s.setShowClipping);
   const combo = api.keybindings.getBinding(CORE_TOGGLE_ACTION);
-  const both = combo ? ` (${combo} shows both)` : "";
+  const t = api.i18n.useT();
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 12 }}>
-      {SIDES.map(({ side, text, label, tip }) => (
+      {SIDES.map(({ side, text, label, tip, tipWithShortcut }) => (
         <StatusButton
           key={side}
           pressed={sideOn(mask, side)}
-          aria-label={label}
-          title={tip + both}
+          aria-label={t(label)}
+          title={combo ? t(tipWithShortcut, { combo }) : t(tip)}
           onClick={() => setShowClipping(flipSide(useDevelopStore.getState().showClipping, side))}
         >
-          {text}
+          {t(text)}
         </StatusButton>
       ))}
     </span>

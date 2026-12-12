@@ -21,7 +21,7 @@ interface DevelopSlice {
 type Store<T> = UseBoundStore<StoreApi<T>>;
 
 /** The members of SafelightAPI this fake implements, typed against the real thing. */
-type FakeMembers = Pick<SafelightAPI, "version" | "extensionId" | "react" | "registerSlot"> & {
+type FakeMembers = Pick<SafelightAPI, "version" | "extensionId" | "react" | "registerSlot" | "i18n"> & {
   keybindings: Pick<SafelightAPI["keybindings"], "getBinding">;
   ui: Pick<SafelightAPI["ui"], "StatusButton">;
   stores: { useDevelopStore: Store<DevelopSlice> };
@@ -35,6 +35,8 @@ export interface Rig {
   bindings: Map<string, string>;
   /** The labels of any undo steps the extension made. */
   commits: string[];
+  /** Every key the extension asked api.i18n for, in any language. */
+  asked: Set<string>;
 }
 
 /** Core's status-bar button as far as a test can see it: a toggle button that
@@ -49,7 +51,16 @@ function StatusButton({ pressed, expanded, ...rest }: StatusButtonProps) {
   });
 }
 
-export function fakeApi(): Rig {
+/** Fills `{name}` placeholders the way core does; plural forms aren't needed here. */
+const fill = (text: string, values?: Readonly<Record<string, string | number>>): string =>
+  text.replace(/\{(\w+)\}/g, (token, name: string) => (values?.[name] === undefined ? token : String(values[name])));
+
+export function fakeApi({ language = "en", messages = {} as Record<string, string> } = {}): Rig {
+  const asked = new Set<string>();
+  const t = (key: string, values?: Readonly<Record<string, string | number>>): string => {
+    asked.add(key);
+    return fill(messages[key] ?? key, values);
+  };
   const slots: SlotContribution[] = [];
   const commits: string[] = [];
   const bindings = new Map<string, string>([["develop.toggleClipping", "J"]]);
@@ -69,6 +80,13 @@ export function fakeApi(): Rig {
     extensionId: EXTENSION_ID,
     react: React,
     registerSlot: (c) => void slots.push(c),
+    i18n: {
+      t,
+      useT: () => t,
+      language: () => language,
+      useLanguage: () => language,
+      onChange: () => () => {},
+    },
     keybindings: { getBinding: (id) => bindings.get(id) ?? "" },
     ui: { StatusButton },
     stores: { useDevelopStore: develop },
@@ -80,6 +98,7 @@ export function fakeApi(): Rig {
     develop,
     bindings,
     commits,
+    asked,
   };
 }
 

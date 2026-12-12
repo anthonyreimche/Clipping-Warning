@@ -1,0 +1,11 @@
+{
+  "Clipping Warning": "剪切警告",
+  "Shadows": "阴影",
+  "Highlights": "高光",
+  "Toggle shadow clipping warning": "切换阴影剪切警告",
+  "Toggle highlight clipping warning": "切换高光剪切警告",
+  "Shadow clipping: mark areas crushed to pure black": "阴影剪切：标记压成纯黑的区域",
+  "Shadow clipping: mark areas crushed to pure black ({combo} shows both)": "阴影剪切：标记压成纯黑的区域（{combo} 同时显示两者）",
+  "Highlight clipping: mark blown-out highlights": "高光剪切：标记过曝的高光",
+  "Highlight clipping: mark blown-out highlights ({combo} shows both)": "高光剪切：标记过曝的高光（{combo} 同时显示两者）"
+}

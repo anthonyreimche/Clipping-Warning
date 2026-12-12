@@ -1,0 +1,11 @@
+{
+  "Clipping Warning": "剪裁警告",
+  "Shadows": "陰影",
+  "Highlights": "亮部",
+  "Toggle shadow clipping warning": "切換陰影剪裁警告",
+  "Toggle highlight clipping warning": "切換亮部剪裁警告",
+  "Shadow clipping: mark areas crushed to pure black": "陰影剪裁：標示壓成純黑的區域",
+  "Shadow clipping: mark areas crushed to pure black ({combo} shows both)": "陰影剪裁：標示壓成純黑的區域（{combo} 同時顯示兩者）",
+  "Highlight clipping: mark blown-out highlights": "亮部剪裁：標示過曝的亮部",
+  "Highlight clipping: mark blown-out highlights ({combo} shows both)": "亮部剪裁：標示過曝的亮部（{combo} 同時顯示兩者）"
+}

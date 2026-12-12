@@ -1,0 +1,11 @@
+{
+  "Clipping Warning": "Beschneidungswarnung",
+  "Shadows": "Tiefen",
+  "Highlights": "Lichter",
+  "Toggle shadow clipping warning": "Warnung zur Tiefenbeschneidung ein-/ausschalten",
+  "Toggle highlight clipping warning": "Warnung zur Lichterbeschneidung ein-/ausschalten",
+  "Shadow clipping: mark areas crushed to pure black": "Tiefenbeschneidung: Bereiche markieren, die zu reinem Schwarz zulaufen",
+  "Shadow clipping: mark areas crushed to pure black ({combo} shows both)": "Tiefenbeschneidung: Bereiche markieren, die zu reinem Schwarz zulaufen ({combo} zeigt beide)",
+  "Highlight clipping: mark blown-out highlights": "Lichterbeschneidung: ausgefressene Lichter markieren",
+  "Highlight clipping: mark blown-out highlights ({combo} shows both)": "Lichterbeschneidung: ausgefressene Lichter markieren ({combo} zeigt beide)"
+}

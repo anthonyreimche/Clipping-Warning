@@ -1,0 +1,11 @@
+{
+  "Clipping Warning": "Avertissement d'écrêtage",
+  "Shadows": "Ombres",
+  "Highlights": "Hautes lumières",
+  "Toggle shadow clipping warning": "Activer ou désactiver l'avertissement d'écrêtage des ombres",
+  "Toggle highlight clipping warning": "Activer ou désactiver l'avertissement d'écrêtage des hautes lumières",
+  "Shadow clipping: mark areas crushed to pure black": "Écrêtage des ombres : marquer les zones bouchées en noir pur",
+  "Shadow clipping: mark areas crushed to pure black ({combo} shows both)": "Écrêtage des ombres : marquer les zones bouchées en noir pur ({combo} affiche les deux)",
+  "Highlight clipping: mark blown-out highlights": "Écrêtage des hautes lumières : marquer les hautes lumières brûlées",
+  "Highlight clipping: mark blown-out highlights ({combo} shows both)": "Écrêtage des hautes lumières : marquer les hautes lumières brûlées ({combo} affiche les deux)"
+}
